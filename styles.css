@@ -1,9 +1,9 @@
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --text: #171717;
-  --link: #392f85;
-  --link-hover: #5546ad;
+  --background: #fdfdfb;
+  --text: #1c1c1a;
+  --link: #2f4858;
+  --link-hover: #4a6a7d;
   --muted: #5e5e5e;
   --toggle-track: #d4d4d4;
   --toggle-border: #858585;
@@ -18,10 +18,10 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --background: #181818;
-  --text: #f0f0f0;
-  --link: #beb7ff;
-  --link-hover: #dedaff;
+  --background: #16171a;
+  --text: #ededea;
+  --link: #a9c6d8;
+  --link-hover: #cfe2ee;
   --muted: #b5b5b5;
   --toggle-track: #525252;
   --toggle-border: #909090;
@@ -35,10 +35,10 @@ html[data-theme="dark"] {
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) {
     color-scheme: dark;
-    --background: #181818;
-    --text: #f0f0f0;
-    --link: #beb7ff;
-    --link-hover: #dedaff;
+    --background: #16171a;
+    --text: #ededea;
+    --link: #a9c6d8;
+    --link-hover: #cfe2ee;
     --muted: #b5b5b5;
     --toggle-track: #525252;
     --toggle-border: #909090;
@@ -47,10 +47,6 @@ html[data-theme="dark"] {
     --calendar-grid-minor: #353535;
     --calendar-surface: #202020;
     --calendar-now: #a89aff;
-  }
-
-  html:not([data-theme]) .theme-toggle-thumb {
-    transform: translateX(20px);
   }
 }
 
@@ -76,9 +72,9 @@ a:hover {
 }
 
 .page-shell {
-  width: min(920px, calc(100% - 40px));
+  width: min(820px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 34px 0 60px;
+  padding: 40px 0 60px;
 }
 
 .site-header {
@@ -86,13 +82,15 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 52px;
+  margin-bottom: 44px;
 }
 
 .wordmark {
   color: inherit;
   font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .theme-toggle {
@@ -141,20 +139,34 @@ p {
 }
 
 .home-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 40px;
+  display: flex;
   align-items: center;
+  gap: 44px;
+}
+
+.home-intro {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
 }
 
 .home-intro p:last-child {
   margin-bottom: 0;
 }
 
+.profile-photo-slot {
+  flex: 0 0 453px;
+  display: flex;
+  justify-content: flex-end;
+}
+
 .profile-photo {
   display: block;
-  width: 100%;
+  max-width: 100%;
   height: auto;
+  border-radius: 0;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 12%);
+  cursor: pointer;
 }
 
 .schedule-shell {
@@ -348,8 +360,14 @@ p {
   }
 
   .home-layout {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 24px;
+  }
+
+  .profile-photo-slot {
+    flex: 0 0 auto;
+    align-self: center;
   }
 
   .schedule-shell {

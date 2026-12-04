@@ -1,6 +1,5 @@
 (() => {
   const root = document.documentElement;
-  const toggle = document.querySelector(".theme-toggle");
   const systemPreference = window.matchMedia("(prefers-color-scheme: dark)");
 
   function storedTheme() {
@@ -18,24 +17,25 @@
 
   function applyTheme(theme) {
     root.dataset.theme = theme;
-    if (!toggle) return;
-
-    const isDark = theme === "dark";
-    toggle.setAttribute("aria-checked", String(isDark));
-    toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
   }
 
   applyTheme(storedTheme() || systemTheme());
 
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem("theme", nextTheme);
-      } catch (_) {
-        // The choice still applies for the current visit when storage is unavailable.
-      }
-      applyTheme(nextTheme);
+  function toggleTheme() {
+    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem("theme", nextTheme);
+    } catch (_) {
+      // The choice still applies for the current visit when storage is unavailable.
+    }
+    applyTheme(nextTheme);
+  }
+
+  const wordmark = document.querySelector(".wordmark");
+  if (wordmark) {
+    wordmark.addEventListener("click", (event) => {
+      event.preventDefault();
+      toggleTheme();
     });
   }
 

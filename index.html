@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Ryland Gross is a mathematics student interested in formalization, AI for Math, and commutative algebra." />
+  <meta name="description" content="Ryland Gross is a math student who enjoys chess and Russian." />
   <title>Ryland Gross</title>
-  <link rel="stylesheet" href="styles.css?v=20261121c" />
+  <link rel="stylesheet" href="styles.css?v=20261204c" />
   <script>
     (() => {
       let savedTheme = null;
@@ -26,22 +26,48 @@
   <div class="page-shell">
     <header class="site-header">
       <a class="wordmark" href="index.html">Ryland Gross</a>
-      <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">
-        <span class="theme-toggle-thumb" aria-hidden="true"></span>
-      </button>
     </header>
 
     <main class="home-layout">
       <div class="home-intro">
         <p>
-          I am a mathematics student interested in formalization, AI for Math, and commutative algebra.
-          I am currently at Imperial College London and recently graduated from Harvard College.
+          I am a math student completing my Master's. Outside of math, I enjoy chess and Russian.
         </p>
-        <p>Email: rylandgross[at]college.harvard.edu</p>
+        <p>
+          Math people may find my other website <a href="https://graphtotex.com">graphtotex.com</a> useful.
+        </p>
+        <p>
+          rygrossmath[at]gmail.com<br />
+          <a href="https://github.com/rgrossharv">github.com/rgrossharv</a>
+        </p>
       </div>
-      <img class="profile-photo" src="kazbegi.jpg" width="2048" height="1536" alt="Ryland Gross standing in a mountain valley near Kazbegi" />
+      <div class="profile-photo-slot">
+        <img id="profile-photo" class="profile-photo" src="profile.jpg" width="340" height="340" alt="Ryland Gross" />
+      </div>
     </main>
   </div>
+  <script>
+    (() => {
+      const photos = [
+        { src: "profile.jpg", alt: "Ryland Gross", width: 340, height: 340 },
+        { src: "kazbegi.jpg", alt: "Ryland Gross standing in a mountain valley near Kazbegi", width: 453, height: 340 },
+      ];
+      const img = document.getElementById("profile-photo");
+      let index = 0;
+      // Preload the other photo so clicking swaps instantly instead of flashing.
+      photos.forEach((photo) => {
+        const preload = new Image();
+        preload.src = photo.src;
+      });
+      img.addEventListener("click", () => {
+        index = (index + 1) % photos.length;
+        img.src = photos[index].src;
+        img.alt = photos[index].alt;
+        img.width = photos[index].width;
+        img.height = photos[index].height;
+      });
+    })();
+  </script>
   <script src="theme.js?v=20260926c" defer></script>
 </body>
 </html>
