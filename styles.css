@@ -156,7 +156,9 @@ p {
 
 .profile-photo-slot {
   flex: 0 0 453px;
+  height: 340px;
   display: flex;
+  align-items: center;
   justify-content: flex-end;
 }
 
